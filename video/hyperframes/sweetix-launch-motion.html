@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWEETIX — HyperFrames Launch Motion Component (User-Side Only)</title>
+  <style>
+    @font-face {
+      font-family: 'SweetixPlayfair';
+      src: url('../public/assets/fonts/PlayfairDisplay-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'SweetixPlayfair';
+      src: url('../public/assets/fonts/PlayfairDisplay-BoldItalic.woff2') format('woff2');
+      font-weight: 700;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: 'SweetixJakarta';
+      src: url('../public/assets/fonts/PlusJakartaSans-Medium.woff2') format('woff2');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'SweetixJakarta';
+      src: url('../public/assets/fonts/PlusJakartaSans-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: 'SweetixJakarta';
+      src: url('../public/assets/fonts/PlusJakartaSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'SweetixJakarta';
+      src: url('../public/assets/fonts/PlusJakartaSans-ExtraBold.woff2') format('woff2');
+      font-weight: 800;
+    }
+
+    :root {
+      --cream: #FCF8F2;
+      --espresso: #1E110C;
+      --espresso-soft: #3B231A;
+      --burgundy: #4A1822;
+      --gold: #C89B4B;
+      --gold-light: #E8C984;
+      --gold-deep: #9D7128;
+      --emerald: #16A34A;
+      --border-warm: rgba(125, 89, 44, 0.16);
+      --border-gold: rgba(200, 155, 75, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #0F0907;
+      font-family: 'SweetixJakarta', system-ui, sans-serif;
+      color: var(--espresso);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: radial-gradient(circle at 22% 16%, rgba(232,201,132,0.22), transparent 60%),
+                  linear-gradient(180deg, #FFFDF9 0%, #FAF3E8 58%, #F4E9D8 100%);
+      transition: background 0.7s ease;
+    }
+    .stage.dark {
+      background: radial-gradient(circle at 20% 15%, rgba(186,134,58,0.22), transparent 62%),
+                  radial-gradient(circle at 85% 85%, rgba(107,29,44,0.32), transparent 62%),
+                  linear-gradient(180deg, #170B08 0%, #1E0F0A 52%, #130906 100%);
+      color: #FFFDF9;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(146,111,66,0.055) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(146,111,66,0.055) 1px, transparent 1px);
+      background-size: 4.5% 8%;
+      pointer-events: none;
+    }
+
+    .progress {
+      position: absolute;
+      top: 0; left: 0; height: 4px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+      width: 0%;
+      z-index: 20;
+    }
+
+    .brand-mark {
+      position: absolute;
+      top: 3.6%; left: 3%;
+      display: flex; align-items: center; gap: 8px;
+      font-size: clamp(10px, 1vw, 15px);
+      font-weight: 700; letter-spacing: 0.24em;
+      opacity: 0.8; z-index: 20;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(200,155,75,0.7);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.22,1,.36,1);
+      padding: 6%;
+    }
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .display {
+      font-family: 'SweetixPlayfair', Georgia, serif;
+      font-weight: 700;
+      text-align: center;
+    }
+    .hook-title {
+      font-size: clamp(26px, 5.2vw, 76px);
+      line-height: 1.06;
+      letter-spacing: -0.028em;
+      font-weight: 800;
+    }
+    .hook-title em {
+      font-family: 'SweetixPlayfair', Georgia, serif;
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hook-title .better {
+      font-family: 'SweetixPlayfair', Georgia, serif;
+      color: var(--burgundy);
+      display: block;
+    }
+
+    .pill {
+      margin-top: 24px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(255,253,249,0.95);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 12px 28px rgba(42,22,12,0.09);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: clamp(12px, 1.4vw, 20px);
+      color: var(--espresso-soft);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 22px;
+    }
+    .chip {
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(255,253,249,0.96);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 12px 28px rgba(42,22,12,0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: clamp(11px, 1.3vw, 18px);
+      color: var(--espresso);
+    }
+
+    .launch-cta {
+      margin-top: 24px;
+      padding: 16px 40px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #EED291 0%, #D9B160 52%, #C1923C 100%);
+      border: 2px solid rgba(255,245,214,0.75);
+      color: #1A0E09;
+      font-weight: 800;
+      font-size: clamp(16px, 2.2vw, 30px);
+      box-shadow: 0 18px 46px rgba(200,155,75,0.34);
+    }
+
+    .tag {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(232,201,132,0.24);
+      border: 1px solid var(--border-gold);
+      font-size: clamp(9px, 0.9vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--espresso-soft);
+    }
+
+    .caption-bar {
+      position: absolute;
+      bottom: 3.4%;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 82%;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(255,253,249,0.92);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 10px 26px rgba(42,22,12,0.1);
+      font-size: clamp(11px, 1.3vw, 18px);
+      font-weight: 700;
+      color: var(--espresso-soft);
+      white-space: nowrap;
+      z-index: 20;
+    }
+    .stage.dark .caption-bar {
+      background: rgba(26,14,10,0.8);
+      border-color: rgba(232,201,132,0.32);
+      color: #FFFDF9;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      display: flex;
+      gap: 8px;
+      z-index: 50;
+    }
+    .controls button {
+      background: rgba(255,253,249,0.14);
+      color: #FFFDF9;
+      border: 1px solid rgba(232,201,132,0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { background: rgba(232,201,132,0.28); }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage" data-composition="sweetix-hyperframes-v1">
+    <div class="grid-overlay"></div>
+    <div class="progress" id="progress"></div>
+    <div class="brand-mark"><span class="dot"></span><span>SWEETIX</span></div>
+
+    <!-- Scene 1: 00:00–00:07 -->
+    <section class="scene active" data-start="0" data-end="7000" data-caption="Every craving deserves better—meet SWEETIX.">
+      <h1 class="hook-title">Every <em>craving</em> deserves <span class="better">better.</span></h1>
+      <div class="pill"><span class="dot"></span>Artisanal chocolate, reimagined.</div>
+    </section>
+
+    <!-- Scene 2: 00:07–00:14 -->
+    <section class="scene" data-start="7000" data-end="14000" data-caption="Skip the friction with fast WhatsApp OTP verification and instant storefront access.">
+      <div class="display" style="font-size:clamp(34px,6.8vw,96px); letter-spacing:0.12em;">SWEETIX</div>
+      <div class="chip-row">
+        <div class="chip"><span class="dot" style="background:#C89B4B;"></span>sweetix.vercel.app</div>
+        <div class="chip"><span class="dot" style="background:#16A34A;"></span>Instant WhatsApp OTP</div>
+        <div class="chip"><span class="dot" style="background:#4A1822;"></span>Curated Drops</div>
+      </div>
+    </section>
+
+    <!-- Scene 3: 00:14–00:25 -->
+    <section class="scene" data-start="14000" data-end="25000" data-caption="Explore curated boxes, transparent pricing, and effortless checkout on desktop.">
+      <div class="tag">Web Storefront</div>
+      <h2 class="display" style="margin-top:10px; font-size:clamp(24px,4vw,56px);">Browse. Pick. Done.</h2>
+      <div class="chip-row">
+        <div class="chip">Live catalog</div>
+        <div class="chip">Transparent pricing</div>
+        <div class="chip">One-tap checkout</div>
+      </div>
+      <img src="../public/assets/screens/desktop-shop.png" alt="SWEETIX desktop user storefront" style="margin-top:18px; width:56%; border-radius:14px; border:6px solid #1E1714; box-shadow:0 24px 52px rgba(34,18,10,0.26);" />
+    </section>
+
+    <!-- Scene 4: 00:25–00:38 -->
+    <section class="scene" data-start="25000" data-end="38000" data-caption="On mobile, every tap feels instant—from OTP sign-in to order confirmation.">
+      <div style="display:flex; align-items:center; justify-content:space-between; width:82%; gap:5%;">
+        <div style="text-align:left; flex:1;">
+          <div class="tag">Mobile Experience</div>
+          <h2 class="display" style="text-align:left; margin-top:12px; font-size:clamp(24px,4.2vw,58px); line-height:1.05;">Built for<br/>thumb-speed.</h2>
+          <div class="chip-row" style="flex-direction:column; align-items:flex-start; gap:10px;">
+            <div class="chip"><span class="dot" style="background:#16A34A;"></span>OTP verified</div>
+            <div class="chip"><span class="dot" style="background:#C89B4B;"></span>Order confirmed</div>
+            <div class="chip"><span class="dot" style="background:#4A1822;"></span>Trackable status</div>
+          </div>
+        </div>
+        <img src="../public/assets/screens/mobile-home.png" alt="SWEETIX mobile user storefront" style="width:24%; border-radius:26px; border:7px solid #1B1512; box-shadow:0 28px 60px rgba(34,18,10,0.28);" />
+      </div>
+    </section>
+
+    <!-- Scene 5: 00:38–00:45.5 -->
+    <section class="scene" data-start="38000" data-end="45500" data-dark="true" data-caption="Launch on 16 February 2027. Experience SWEETIX.">
+      <div class="display" style="font-size:clamp(36px,7vw,98px); letter-spacing:0.12em; color:#FFFDF9;">SWEETIX</div>
+      <div class="launch-cta">Launch on 16 February 2027</div>
+      <div style="margin-top:20px; font-size:clamp(12px,1.5vw,22px); color:rgba(248,226,178,0.9); font-weight:600; letter-spacing:0.06em;">• sweetix.vercel.app</div>
+    </section>
+
+    <div class="caption-bar" id="caption">Every craving deserves better—meet SWEETIX.</div>
+  </div>
+
+  <div class="controls">
+    <button id="toggleBtn">Pause</button>
+    <button id="restartBtn">Restart</button>
+  </div>
+
+  <script>
+    const TOTAL_MS = 45500;
+    const stage = document.getElementById('stage');
+    const progress = document.getElementById('progress');
+    const caption = document.getElementById('caption');
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const toggleBtn = document.getElementById('toggleBtn');
+    const restartBtn = document.getElementById('restartBtn');
+
+    let playing = true;
+    let elapsed = 0;
+    let lastTs = performance.now();
+
+    function render(ms) {
+      progress.style.width = `${Math.min(100, (ms / TOTAL_MS) * 100)}%`;
+      const active = scenes.find(s => ms >= Number(s.dataset.start) && ms < Number(s.dataset.end)) || scenes[scenes.length - 1];
+      scenes.forEach(s => s.classList.toggle('active', s === active));
+      stage.classList.toggle('dark', active.dataset.dark === 'true');
+      caption.textContent = active.dataset.caption;
+    }
+
+    function tick(ts) {
+      const dt = ts - lastTs;
+      lastTs = ts;
+      if (playing) {
+        elapsed = (elapsed + dt) % TOTAL_MS;
+        render(elapsed);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      playing = !playing;
+      toggleBtn.textContent = playing ? 'Pause' : 'Play';
+    });
+    restartBtn.addEventListener('click', () => {
+      elapsed = 0;
+      playing = true;
+      toggleBtn.textContent = 'Pause';
+      render(elapsed);
+    });
+
+    render(0);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

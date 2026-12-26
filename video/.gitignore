@@ -1,0 +1,7 @@
+node_modules/
+.remotion/
+*.log
+.env
+.env.*
+out/tmp-*
+out/*.raw.mp4

@@ -1,3 +1,5 @@
 otp-server
 node_modules
 .git
+video/node_modules
+video/out

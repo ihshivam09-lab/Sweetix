@@ -1,0 +1,30 @@
+{
+  "name": "sweetix-launch-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SWEETIX 45.5s user-side SaaS launch video (Remotion + HyperFrames + FFmpeg)",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "still:all": "node scripts/render-stills.mjs",
+    "render": "remotion render src/index.ts SweetixLaunch out/sweetix-launch-1080p.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4",
+    "export:gif": "node scripts/export-gif.mjs",
+    "build": "npm run typecheck && npm run render && npm run export:gif"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.280",
+    "@remotion/cli": "4.0.280",
+    "@remotion/google-fonts": "4.0.280",
+    "@remotion/media-utils": "4.0.280",
+    "@remotion/transitions": "4.0.280",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.280"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "playwright-core": "^1.50.1",
+    "typescript": "^5.7.3"
+  }
+}
