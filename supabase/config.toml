@@ -1,0 +1,17 @@
+[functions.razorpay-create-order]
+verify_jwt = false
+
+[functions.razorpay-verify-payment]
+verify_jwt = false
+
+[functions.send-welcome-email]
+verify_jwt = false
+
+[functions.send-order-notification]
+verify_jwt = false
+
+[functions.send-order-confirmation-email]
+verify_jwt = false
+
+[functions.save-customer-profile]
+verify_jwt = false

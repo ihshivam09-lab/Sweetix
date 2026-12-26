@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /profile
+Disallow: /orders
+Disallow: /account
+Disallow: /api/
+
+Sitemap: https://sweetix.vercel.app/sitemap.xml
