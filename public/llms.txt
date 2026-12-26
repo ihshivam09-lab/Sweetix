@@ -1,0 +1,19 @@
+# SWEETIX Chocolatier
+
+> Handcrafted luxury personalized chocolates, bespoke gift hampers, and free custom photo greeting cards delivered across India with insulated thermal gel-pack protection.
+
+## Storefront
+- Website: https://sweetix.vercel.app/
+- Shop Catalogue: https://sweetix.vercel.app/?view=shop
+- Customize Studio (Engraving & Greeting Cards): https://sweetix.vercel.app/?tab=customize
+- Bespoke & Bulk Concierge (Request Your Own Customization): https://sweetix.vercel.app/?view=custom-request
+- Our Story: https://sweetix.vercel.app/?view=about
+- Rewards & Referral Program: https://sweetix.vercel.app/?tab=rewards
+- Contact: sweetix.care@gmail.com | Instagram: @_sweetixofficial
+
+## Offerings & Pricing (INR)
+- Belgian Chocolate Bar & Heart Duos: ₹499 – ₹599
+- Artisan Truffle & Assorted Boxes (Crimson Reserve, Emerald Artisan, Noir Signature): ₹599 – ₹699
+- Luxury Gift Hampers (Royal Imported, Grand Celebration & Love): ₹4,999 – ₹5,999
+- Included Free: Personalized photo greeting card (Interactive Template Studio + 578+ AI prompts)
+- Delivery: Pan-India insulated thermal box with cooling gel packs (2–5 business days)
