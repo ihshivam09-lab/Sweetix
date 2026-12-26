@@ -54,17 +54,19 @@ export default function MaintenanceShutdownOverlay({ children }) {
 
     const loadStatus = async () => {
       try {
-        const { data } = await supabase
+        const { data, error } = await supabase
           .from('site_status')
           .select('*')
           .eq('id', 1)
           .maybeSingle();
-        if (active && data) {
+        if (error) {
+          console.warn('[SWEETIX] site_status check failed:', error.message);
+        } else if (active && data) {
           setStatus(data);
           writeCachedStatus(data);
         }
-      } catch {
-        // ignore
+      } catch (err) {
+        console.warn('[SWEETIX] site_status network error:', err?.message || err);
       }
     };
 

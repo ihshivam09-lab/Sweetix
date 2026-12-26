@@ -157,7 +157,7 @@ export default function WhatsAppOtpVerify({
     try {
       const res = await fetch(`${OTP_API_BASE}/api/otp/send`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'bypass-tunnel-reminder': 'true' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: normalizedPhone }),
       });
       const data = await res.json().catch(() => ({}));
@@ -226,7 +226,7 @@ export default function WhatsAppOtpVerify({
     try {
       const res = await fetch(`${OTP_API_BASE}/api/otp/verify`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'bypass-tunnel-reminder': 'true' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: normalizedPhone, otp: cleanOtp }),
       });
       const data = await res.json().catch(() => ({}));
